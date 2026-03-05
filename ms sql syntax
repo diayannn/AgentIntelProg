@@ -1,0 +1,44 @@
+CREATE TABLE Users (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) UNIQUE NOT NULL,
+    Password NVARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Subjects (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL,
+    SubjectName NVARCHAR(100),
+
+    FOREIGN KEY (UserId) REFERENCES Users(Id)
+);
+
+CREATE TABLE Tasks (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL,
+    SubjectId INT,
+    Title NVARCHAR(200),
+    Deadline DATE,
+    Difficulty INT,
+    Status NVARCHAR(50),
+    MissedCount INT DEFAULT 0,
+
+    FOREIGN KEY (UserId) REFERENCES Users(Id),
+    FOREIGN KEY (SubjectId) REFERENCES Subjects(Id)
+);
+
+CREATE TABLE Schedules (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL,
+    Day NVARCHAR(20),
+    StartTime TIME,
+    EndTime TIME,
+    Type NVARCHAR(20),
+
+    FOREIGN KEY (UserId) REFERENCES Users(Id)
+);
+
+SELECT * FROM Users;
+SELECT * FROM Subjects;
+SELECT * FROM Tasks;
+SELECT * FROM Schedules;
